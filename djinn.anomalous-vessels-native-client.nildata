@@ -1,0 +1,31 @@
+nildata 1
+object
+  schema is "djinn.project.v1"
+  name is "anomalous-vessels-native-client"
+  version is "v0.1.0"
+  build is an object
+    driver is "project-unit"
+    licenseFile is "license"
+    versionFile is "version"
+    packageFiles is an array
+      item is "Cargo.toml"
+      item is "build.rs"
+      item is "elf-client.ld"
+      item is "native-client.ld"
+      item is "readme.md"
+      item is "src"
+    end array
+    command is an array
+      item is "../../djinn"
+      item is "run"
+      item is "--"
+      item is "native-application-image"
+    end array
+    test is an array
+      item is "../../djinn"
+      item is "run"
+      item is "--"
+      item is "native-application-smoke"
+    end array
+  end object
+end object

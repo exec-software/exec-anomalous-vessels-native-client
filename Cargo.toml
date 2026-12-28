@@ -17,4 +17,4 @@ bench = false
 
 [dependencies]
 anomalous-abi.workspace = true
-anomalous-editor-contract = { path = "../../crates/anomalous-editor-contract" }
+anomalous-editor-contract = { path = "../../crates/editor-contract" }
