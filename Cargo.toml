@@ -8,6 +8,7 @@ publish = false
 
 [features]
 elf_data_test = []
+native_rpc = []
 
 [[bin]]
 name = "anomalous-native-client"

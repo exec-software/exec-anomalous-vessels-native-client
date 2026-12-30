@@ -15,6 +15,11 @@ edit the mounted checkout and run these commands from this unit's directory.
 ../../djinn run -- native-application-smoke
 ```
 
+The opt-in native request/reply fixture shares the same task startup and
+checked-copy gate. It tests a correlated binary exchange, refusal without a
+copy, and route retirement after the requester exits. Run it with
+`../../djinn run -- native-rpc-smoke` from this directory.
+
 ## Package the source
 
 Use the [Execute Starter Kit](https://github.com/exec-software/exec/blob/b1544f1ca078d34c90cca51ac9e07c5f2b9795e1/docs/projects.md)
