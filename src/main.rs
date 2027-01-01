@@ -21,6 +21,9 @@ use core::{
 
 global_asm!(include_str!("entry.S"), options(att_syntax));
 
+#[cfg(feature = "native_rpc")]
+mod rpc;
+
 // The ELF deployment proof copies these initialized bytes independently of the
 // zeroed boot arguments and BSS. Keep the default native image unchanged.
 #[cfg(feature = "elf_data_test")]
@@ -340,14 +343,19 @@ extern "C" fn anomalous_native_client_run() -> ! {
     // SAFETY: Loader contract reserves the first128 RW bytes independently of
     // every Rust global, writes these two qwords before publication, and never
     // mutates them while the task is live. Each task enters this function once.
-    let (role, scenario, buffers) = unsafe {
+    let (role, scenario) = unsafe {
         (
             ptr::read_volatile(0x800000 as *const u64),
             ptr::read_volatile(0x800008 as *const u64),
-            &mut *ptr::addr_of_mut!(buffer_storage),
         )
     };
     assert!(role <= 1 && scenario <= 1);
+    #[cfg(feature = "native_rpc")]
+    if !cfg!(feature = "elf_data_test") {
+        rpc::run(role, scenario);
+    }
+    // SAFETY: The sole task entry borrows its mapped private storage once.
+    let buffers = unsafe { &mut *ptr::addr_of_mut!(buffer_storage) };
     if role == 0 {
         source(scenario, buffers)
     } else {
